@@ -1,0 +1,32 @@
+.slidev-layout:not(.self-introduction) {
+  font-size: 24pt;
+}
+
+.slidev-layout:not(.self-introduction) h1 {
+  font-size: 1.4em;
+}
+
+.slidev-layout.cover:not(.self-introduction) h1 {
+  font-size: 2em;
+}
+
+.slidev-layout:not(.self-introduction) h2 {
+  font-size: 1.25em;
+}
+
+.slidev-layout:not(.self-introduction) h3 {
+  font-size: 1.125em;
+}
+
+.slidev-layout:not(.self-introduction) h4,
+.slidev-layout:not(.self-introduction) blockquote {
+  font-size: 1em;
+}
+
+.slidev-layout:not(.self-introduction) :is(h1, h2, h3, h4) {
+  line-height: 1.2;
+}
+
+.slidev-layout:not(.self-introduction) :is(p, li) {
+  line-height: 1.3;
+}
