@@ -19,8 +19,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
@@ -30,28 +28,27 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Restore site cache
+      - name: Install task runner
+        run: bun install --frozen-lockfile
+
+      - name: Restore task cache
+        id: task-cache
         uses: actions/cache/restore@v6
         with:
-          path: |
-            _site
-            .site-cache.json
-          key: site-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: site-v1-
+          path: node_modules/.vite/task-cache
+          key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vite-task-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Build site
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
-          SITE_CACHE: "1"
-        run: bun run scripts/build-site.ts
+        run: bun x vp run build
 
-      - name: Save site cache
+      - name: Save task cache
         uses: actions/cache/save@v6
         with:
-          path: |
-            _site
-            .site-cache.json
-          key: site-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.task-cache.outputs.cache-primary-key }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5

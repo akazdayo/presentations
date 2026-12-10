@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const repositoryRoot = join(import.meta.dir, "../..");
+export const repositoryRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 export type PresentationKind = "slidev" | "marp" | "typst";
 
@@ -32,9 +33,7 @@ export interface TypstPresentation extends PresentationBase {
 }
 
 export type Presentation =
-  | SlidevPresentation
-  | MarpPresentation
-  | TypstPresentation;
+  SlidevPresentation | MarpPresentation | TypstPresentation;
 
 export interface PresentationIndexEntry {
   url: string;
@@ -166,6 +165,7 @@ export const presentations = discoverPresentations();
 export function run(command: string, args: string[], cwd: string): void {
   const result = Bun.spawnSync([command, ...args], {
     cwd,
+    stdin: "inherit",
     stderr: "inherit",
     stdout: "inherit",
   });

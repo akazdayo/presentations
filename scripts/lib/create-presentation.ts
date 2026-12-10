@@ -3,6 +3,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -58,11 +59,21 @@ export function createPresentation(
       : template === "typst-poster"
         ? join(directory, "poster")
         : directory;
-  cpSync(source, content, {
-    recursive: true,
-    force: false,
-    errorOnExist: true,
-  });
+  if (content === directory) {
+    for (const entry of readdirSync(source)) {
+      cpSync(join(source, entry), join(content, entry), {
+        recursive: true,
+        force: false,
+        errorOnExist: true,
+      });
+    }
+  } else {
+    cpSync(source, content, {
+      recursive: true,
+      force: false,
+      errorOnExist: true,
+    });
+  }
   writeFileSync(
     join(directory, "presentation.json"),
     `${JSON.stringify({ date, title }, null, 2)}\n`,

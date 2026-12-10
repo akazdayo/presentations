@@ -3,7 +3,7 @@ buildNpmPackage {
   pname = "prettier-plugin-slidev";
   version = "1.0.5";
   src = ./.;
-  npmDepsHash = "sha256-H3BeLagpZKxaYiQow5hJavaIQIUK1DpQ1CEW44Os6V0=";
+  npmDepsHash = "sha256-n6Rd1ce5LQNpGW+Pm+eWSclao+aSLOQUhCOjkD0C3rk=";
   dontNpmBuild = true;
 
   installPhase = ''

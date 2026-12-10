@@ -9,7 +9,8 @@ https://akazdayo.github.io/presentations
 入力して Slidev・Marp・Typst ポスターを作成できます。
 
 ```bash
-bun run scripts/create.ts
+bun install --frozen-lockfile
+bun x vp run create
 ```
 
 発表日の年のディレクトリに作成します。Slidev と Marp は依存関係をインストールし、
@@ -18,26 +19,23 @@ bun run scripts/create.ts
 
 ## Development
 
-Nix を使う場合は、リポジトリルートで `nix develop` を実行します。
-Slidev や Marp の資料は各ディレクトリで直接操作します。
+リポジトリルートで `nix develop` と `bun install --frozen-lockfile` を実行すると、
+Slidev・Marp・Typst を同じコマンドで操作できます。
 
 Neovim などから Prettier で Slidev を整形する場合は、最初にリポジトリルートで
 `npm ci --prefix tools/slidev-prettier` を実行してプラグインをインストールします。
 エディターを再起動すると、Slidev 用のパーサーが使われます。
 
 ```bash
-cd 2026/nix-journey/slides
-bun install --frozen-lockfile
-bun run dev
-bun run build
+vp run dev nix-journey       # 編集・プレビュー
+vp run build nix-journey     # 1 資料をビルド
+vp run build                 # サイト全体を差分ビルド
+vp run check                 # テスト・整形・Typst の検証
 ```
 
-Typst ポスターはリポジトリルートから Typix でビルドします。PDF は各 `poster/poster.pdf` に出力されます。編集時は watch で変更を監視できます。
-
-```bash
-nix run .#build-post-2603
-nix run .#watch-post-2603
-```
+Typst の `dev` は PDF を監視しながら各 `poster/poster.pdf` に出力します。
+`build` の成果物は Web 資料と同じく `_site/` に出力します。
+Nix の開発環境に入らない場合は `vp` の代わりに `bun x vp` を使えます。
 
 Nushell では、リポジトリルートで次を実行すると `nix run .#build-` などの
 Tab 補完を使えます。候補は Nix の flake 出力から取得します。
@@ -49,14 +47,14 @@ source scripts/nix-completions.nu
 この設定は現在の Nushell セッションに適用されます。既存の外部補完がある場合は、
 Nix 以外のコマンドと Nix がファイル名補完を求める場合に引き継ぎます。
 
-`nix flake check` は Typst ポスターのビルドと整形状態を検証します。
-`bun test scripts/lib/*.test.ts` でカタログと作成処理のテスト、
-`nix fmt` でリポジトリ全体の整形を実行できます。
+`vp run check` はテスト、Typst ポスターのビルドと整形状態を検証します。
+`bun x vp run test` でカタログと作成処理のテスト、
+`bun x vp run format` でリポジトリ全体の整形を実行できます。
 
 全資料の Web 成果物と索引を生成する場合は、リポジトリルートで実行します。
 
 ```bash
-bun run scripts/build-site.ts
+vp run build
 ```
 
 成果物は `_site/` に生成されます。各資料の `presentation.json` に記載した
@@ -64,11 +62,13 @@ bun run scripts/build-site.ts
 項目がない場合は `TBD` と `Untitled (<name>)` が使われます。
 公開 URL のベースは `PAGES_BASE_URL`、Web 資料のサブパスは
 `PAGES_BASE_PATH` 環境変数で指定できます。
+資料ごとのビルド結果は Vite Task がキャッシュします。共通ファイルや Nix の設定を
+変更した場合は再ビルドされます。
 
 ## GitHub Pages
 
 `.github/workflows/deploy-pages.yml` は `main` への push または手動実行時に、
-全資料をソースからビルドして GitHub Pages へデプロイします。
+変更された資料をビルドし、キャッシュされた成果物と合わせて GitHub Pages へデプロイします。
 初回のみリポジトリの **Settings → Pages → Build and deployment → Source** を
 **GitHub Actions** に設定してください。
 

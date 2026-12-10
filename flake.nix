@@ -182,6 +182,7 @@
         devShells.default = typixLib.devShell {
           inherit (commonTypstArgs) fontPaths virtualPaths;
           extraShellHook = ''
+            export PATH="$PWD/node_modules/.bin:$PATH"
             if [[ $- == *i* ]]; then
               printf '\nNushell の Nix 補完を使うには、リポジトリルートで実行してください:\n  source scripts/nix-completions.nu\n\n' >&2
             fi

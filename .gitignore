@@ -6,7 +6,7 @@ dist/
 .slidev/
 .terraform/
 _site/
-.site-cache.json
+.site-build/
 result
 result-*
 **/poster/*.pdf

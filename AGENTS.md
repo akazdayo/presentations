@@ -8,10 +8,11 @@ This repository is a monorepo of presentation sources organized as `YEAR/<presen
 
 Enter the reproducible toolchain with `nix develop`. For Slidev and Marp, run `bun install --frozen-lockfile`, then `bun run dev` or `bun run build` in the individual deck directory. From the repository root:
 
-- `bun run scripts/create.ts` — create a presentation from a template.
+- `bun x vp run create` — create a presentation from a template.
 - `nix run .#build-post-2603` / `nix run .#watch-post-2603` — build or watch a Typst poster by name.
-- `bun run scripts/build-site.ts` — build every web/PDF artifact and the Pages index.
-- `bun test scripts/lib/*.test.ts` — run catalog and creation tests.
+- `bun x vp run dev <name>` — preview a presentation.
+- `bun x vp run build [name]` — build one presentation or the complete site with per-presentation caching.
+- `bun x vp run test` — run catalog and creation tests.
 - `nix flake check` — run formatting validation and Typst builds.
 - `nix fmt` — apply treefmt formatting across supported file types.
 
