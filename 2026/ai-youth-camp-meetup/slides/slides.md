@@ -164,3 +164,12 @@ const desc = ["自分の書いた指示が解釈された動いているのが�
 ---
 
 <img class="object-contain" src="./assets/美しいコード美術館/4.webp"/>
+
+---
+
+# 組み合わせ
+
+- <span class="text-color-red">ソフトウェア技術</span>
+- Trusted Computing(セキュリティ)
+- 分散ネットワーク (ビットコインの技術とか)
+- <span class="text-color-red">VR</span>
