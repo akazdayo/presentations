@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
@@ -28,10 +30,28 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Restore site cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            _site
+            .site-cache.json
+          key: site-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-v1-
+
       - name: Build site
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          SITE_CACHE: "1"
         run: bun run scripts/build-site.ts
+
+      - name: Save site cache
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            _site
+            .site-cache.json
+          key: site-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5

@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import {
   artifactPath,
@@ -8,15 +14,54 @@ import {
   repositoryRoot,
   type Presentation,
 } from "./lib/presentations";
+import { changedRoutes } from "./lib/site-cache";
 
 const site = join(repositoryRoot, "_site");
 const pagesBasePath = (process.env.PAGES_BASE_PATH ?? "").replace(/\/+$/, "");
 const siteBaseUrl = (
   process.env.PAGES_BASE_URL ?? "https://akazdayo.github.io/presentations"
 ).replace(/\/+$/, "");
-rmSync(site, { force: true, recursive: true });
+const cachePath = join(repositoryRoot, ".site-cache.json");
+let cache: { commit: string; basePath: string; routes: string[] } | undefined;
+let changed = new Set(presentations.map((presentation) => presentation.route));
+const head = Bun.spawnSync(["git", "rev-parse", "HEAD"], { cwd: repositoryRoot });
+const commit = head.success ? head.stdout.toString().trim() : "";
+if (process.env.SITE_CACHE === "1" && commit && existsSync(cachePath)) {
+  try {
+    cache = JSON.parse(readFileSync(cachePath, "utf8"));
+    if (cache && cache.basePath === pagesBasePath && Array.isArray(cache.routes)) {
+      const diff = Bun.spawnSync(
+        ["git", "diff", "--name-only", "-z", "--no-renames", cache.commit, commit],
+        { cwd: repositoryRoot },
+      );
+      if (diff.success) {
+        changed = changedRoutes(
+          presentations,
+          diff.stdout.toString().split("\0").filter(Boolean),
+        );
+        for (const route of cache.routes) {
+          if (!presentations.some((presentation) => presentation.route === route)) {
+            rmSync(join(site, route), { force: true, recursive: true });
+          }
+        }
+      }
+    }
+  } catch {
+    // An invalid or unavailable cache is equivalent to a clean build.
+  }
+}
+if (changed.size === presentations.length)
+  rmSync(site, { force: true, recursive: true });
 mkdirSync(site, { recursive: true });
 for (const presentation of presentations) {
+  if (
+    !changed.has(presentation.route) &&
+    existsSync(join(site, artifactPath(presentation)))
+  ) {
+    console.log(`Reusing ${presentation.kind}: ${presentation.title}`);
+    continue;
+  }
+  rmSync(join(site, presentation.route), { force: true, recursive: true });
   console.log(`Building ${presentation.kind}: ${presentation.title}`);
   buildPresentationForSite(presentation, site, pagesBasePath);
 }
@@ -89,3 +134,13 @@ function verifyArtifacts(expected: Presentation[]): void {
 
 verifyArtifacts(presentations);
 writeIndex();
+if (process.env.SITE_CACHE === "1" && commit) {
+  writeFileSync(
+    cachePath,
+    JSON.stringify({
+      commit,
+      basePath: pagesBasePath,
+      routes: presentations.map((presentation) => presentation.route),
+    }),
+  );
+}
