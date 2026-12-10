@@ -16,7 +16,10 @@ function elements(nodes: VNode[]): VNode[] {
   return nodes.flatMap((node) => {
     if (node.type === Fragment && Array.isArray(node.children))
       return elements(node.children.filter(isVNode));
-    if (node.type === Comment || (node.type === Text && !String(node.children).trim()))
+    if (
+      node.type === Comment ||
+      (node.type === Text && !String(node.children).trim())
+    )
       return [];
     return [node];
   });
@@ -49,14 +52,20 @@ export default defineComponent({
         Array.isArray(nodes[0].children)
           ? nodes[0]
           : undefined;
-      const items = list ? elements((list.children as VNode[]).filter(isVNode)) : nodes;
+      const items = list
+        ? elements((list.children as VNode[]).filter(isVNode))
+        : nodes;
       count = items.length;
 
       const children = items.map((item, index) => {
-        const active = start.value !== undefined && clicks.current === start.value + index;
+        const active =
+          start.value !== undefined && clicks.current === start.value + index;
         const content = list ? item.children : item;
         const Content = () => content;
-        const displayed = active && slots.focus ? slots.focus({ Content, index: index + 1 }) : content;
+        const displayed =
+          active && slots.focus
+            ? slots.focus({ Content, index: index + 1 })
+            : content;
         if (list) {
           return h(
             item.type as string,
@@ -67,7 +76,9 @@ export default defineComponent({
         return h("div", { class: "focus-clicks-item" }, displayed);
       });
 
-      return list ? h(list.type as string, list.props, children) : h("div", children);
+      return list
+        ? h(list.type as string, list.props, children)
+        : h("div", children);
     };
   },
 });

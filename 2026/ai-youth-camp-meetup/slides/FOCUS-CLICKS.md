@@ -12,7 +12,7 @@
 - みっつ目
 
 <template #focus="{ Content, index }">
-  <span style="color: red"><component :is="Content" /> 👈 {{ index }}</span>
+<span style="color: red"><component :is="Content" /> 👈 {{ index }}</span>
 </template>
 
 </FocusClicks>

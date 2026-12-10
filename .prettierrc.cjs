@@ -2,9 +2,7 @@ module.exports = {
   endOfLine: "lf",
   proseWrap: "preserve",
   plugins: [
-    require.resolve(
-      "./tools/slidev-prettier/node_modules/prettier-plugin-slidev/dist/index.js",
-    ),
+    require.resolve("./tools/slidev-prettier/node_modules/prettier-plugin-slidev/dist/index.js"),
   ],
   overrides: [
     { files: "*.md", options: { parser: "markdown" } },
