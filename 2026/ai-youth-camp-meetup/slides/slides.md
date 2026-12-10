@@ -173,3 +173,39 @@ const desc = ["自分の書いた指示が解釈された動いているのが�
 - Trusted Computing(セキュリティ)
 - 分散ネットワーク (ビットコインの技術とか)
 - <span class="text-color-red">VR</span>
+
+---
+
+# ai-youth-camp
+
+2024年度TeensAICamp修了生 野田蒼馬
+
+---
+src: ../../../shared/components/slidev/self-introduction.md
+class: self-introduction
+---
+
+## Teens AI Campで学んだこと
+
+---
+
+## その後の活動
+
+- 未踏ジュニア
+- SecHack
+  とか...
+
+---
+
+## 作っているもの(分かりやすい例)
+
+- 技術本を書いてみたり
+- 美少女ゲーム風の字幕をVR SNS上に実装してみたり
+- ドット絵変換のアルゴリズムを実装してみたり
+
+<div style="display: flex; align-items: center; gap: 1rem">
+  <img src="./assets/techbook.png" class="object-contain" style="max-height: 300px"/>
+  <span>← これ本！</span>
+</div>
+
+---
