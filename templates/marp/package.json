@@ -7,6 +7,6 @@
     "dev": "marp slides.md --preview --allow-local-files"
   },
   "devDependencies": {
-    "@marp-team/marp-cli": "^4.2.3"
+    "@marp-team/marp-cli": "catalog:"
   }
 }

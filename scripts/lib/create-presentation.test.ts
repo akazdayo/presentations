@@ -29,6 +29,27 @@ describe("creating presentations", () => {
               ? join(path, "slides.md")
               : join(path, "poster", "main.typ");
         expect(readFileSync(source, "utf8")).toContain("タイトル:");
+        if (template !== "typst-poster") {
+          const packagePath = join(
+            path,
+            ...(template === "slidev" ? ["slides"] : []),
+            "package.json",
+          );
+          const pkg = JSON.parse(readFileSync(packagePath, "utf8"));
+          const catalog = JSON.parse(
+            readFileSync(join(repositoryRoot, "package.json"), "utf8"),
+          ).catalog;
+          const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
+          expect(
+            dependencies[
+              template === "slidev" ? "@slidev/cli" : "@marp-team/marp-cli"
+            ],
+          ).toBe("catalog:");
+          for (const [dependency, version] of Object.entries(dependencies)) {
+            if (version === "catalog:")
+              expect(catalog[dependency]).toBeDefined();
+          }
+        }
       }
       expect(
         discoverPresentations(root)

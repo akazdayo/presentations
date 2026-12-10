@@ -7,10 +7,10 @@
     "dev": "slidev --open"
   },
   "dependencies": {
-    "@iconify-json/logos": "^1.2.11",
-    "@iconify-json/simple-icons": "^1.2.86",
-    "@slidev/cli": "52.17.0",
-    "@slidev/theme-default": "latest",
-    "vue": "^3.5.33"
+    "@iconify-json/logos": "catalog:",
+    "@iconify-json/simple-icons": "catalog:",
+    "@slidev/cli": "catalog:",
+    "@slidev/theme-default": "catalog:",
+    "vue": "catalog:"
   }
 }

@@ -7,10 +7,11 @@
     "dev": "slidev --open"
   },
   "dependencies": {
-    "@slidev/cli": "52.17.0",
-    "@slidev/theme-apple-basic": "^0.25.1",
-    "@slidev/theme-default": "latest",
-    "@slidev/theme-seriph": "latest",
-    "vue": "^3.5.26"
+    "@slidev/cli": "catalog:",
+    "@slidev/theme-apple-basic": "catalog:",
+    "@slidev/theme-default": "catalog:",
+    "@slidev/theme-seriph": "catalog:",
+    "unocss": "catalog:",
+    "vue": "catalog:"
   }
 }

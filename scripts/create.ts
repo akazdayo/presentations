@@ -30,14 +30,14 @@ try {
       template === "slidev" ? join(directory, "slides") : directory;
     console.log("依存関係をインストールしてロックファイルを作成します...");
     const result = Bun.spawnSync(["bun", "install", "--ignore-scripts"], {
-      cwd: source,
+      cwd: repositoryRoot,
       stdin: "inherit",
       stdout: "inherit",
       stderr: "inherit",
     });
     if (!result.success) {
       throw new Error(
-        `依存関係のインストールに失敗しました。${source} で bun install --ignore-scripts を再実行してください`,
+        `依存関係のインストールに失敗しました。${repositoryRoot} で bun install --ignore-scripts を再実行してください`,
       );
     }
     console.log(`\ncd ${source}\nbun run dev`);

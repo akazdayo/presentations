@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -9,10 +15,31 @@ import {
   placeholderDate,
   placeholderTitle,
   presentations,
+  repositoryRoot,
   routeBase,
 } from "./presentations";
 
 describe("presentation catalog", () => {
+  test("includes every web presentation in the workspace", () => {
+    const { workspaces } = JSON.parse(
+      readFileSync(join(repositoryRoot, "package.json"), "utf8"),
+    ) as { workspaces: string[] };
+    const patterns = workspaces.map((pattern) => new Bun.Glob(pattern));
+    for (const presentation of presentations) {
+      if (presentation.kind !== "typst") {
+        expect(
+          patterns.some((pattern) => pattern.match(presentation.source)),
+        ).toBe(true);
+      }
+    }
+    expect(patterns.some((pattern) => pattern.match("2027/new-deck"))).toBe(
+      true,
+    );
+    expect(
+      patterns.some((pattern) => pattern.match("2027/new-deck/slides")),
+    ).toBe(true);
+  });
+
   test("uses unique catalog names", () => {
     const names = presentations.map(({ name }) => name);
     expect(new Set(names).size).toBe(names.length);

@@ -202,12 +202,6 @@ export function presentationIndex(
   }));
 }
 
-function installAndRun(presentation: WebPresentation, args: string[]): void {
-  const cwd = sourceDirectory(presentation);
-  run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], cwd);
-  run("bun", args, cwd);
-}
-
 export function buildPresentationForSite(
   presentation: Presentation,
   outputDirectory: string,
@@ -231,25 +225,27 @@ export function buildPresentationForSite(
   }
 
   if (presentation.kind === "slidev") {
-    installAndRun(presentation, [
-      "run",
-      "build",
-      "--",
-      "--out",
-      output,
-      "--base",
-      routeBase(presentation.route, pagesBasePath),
-      "--router-mode",
-      "hash",
-    ]);
+    run(
+      "bun",
+      [
+        "run",
+        "build",
+        "--",
+        "--out",
+        output,
+        "--base",
+        routeBase(presentation.route, pagesBasePath),
+        "--router-mode",
+        "hash",
+      ],
+      sourceDirectory(presentation),
+    );
   } else {
-    installAndRun(presentation, [
-      "run",
-      "build",
-      "--",
-      "--output",
-      join(output, "index.html"),
-    ]);
+    run(
+      "bun",
+      ["run", "build", "--", "--output", join(output, "index.html")],
+      sourceDirectory(presentation),
+    );
   }
 }
 

@@ -14,7 +14,7 @@ bun x vp run create
 ```
 
 発表日の年のディレクトリに作成します。Slidev と Marp は依存関係をインストールし、
-`bun.lock` を生成します。Typst の新規ファイルは Git に追加後、Nix から利用できます。
+ルートの `bun.lock` を更新します。Typst の新規ファイルは Git に追加後、Nix から利用できます。
 資料名は年をまたいでも一意にしてください。
 
 ## Development
@@ -91,7 +91,9 @@ presentations/
 └── flake.nix
 ```
 
-各 Slidev プロジェクトは、移行時点の `bun.lock` と個別の `package.json` を保持しています。依存関係は各Slidevプロジェクトのディレクトリで `bun install --frozen-lockfile` を実行してください。
+Slidev と Marp の依存関係は Bun workspace として管理します。ルートで
+`bun install --frozen-lockfile` を実行すると、すべての資料をまとめてインストールします。
+共通の依存バージョンはルートの `package.json` の `catalog` で管理します。
 
 ## Migration notes
 

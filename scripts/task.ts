@@ -33,6 +33,5 @@ if (action === "build") {
   run("nix", ["run", `.#watch-${presentation.target}`], repositoryRoot);
 } else if (presentation) {
   const cwd = join(repositoryRoot, presentation.source);
-  run("bun", ["install", "--frozen-lockfile", "--ignore-scripts"], cwd);
   run("bun", ["run", "dev"], cwd);
 }
