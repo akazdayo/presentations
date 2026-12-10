@@ -42,18 +42,6 @@ class: self-introduction
 - セキュリティ・キャンプ2026ミニ（愛知開催）
 
 ---
-
-# 私の好きなこと
-
-- ソフトウェア技術
-  - AIごろごろ
-  - セキュリティ
-  - 分散ネットワーク (ビットコインの技術とか)
-- VRゲーム
-- カフェ巡り
-- おしゃべり
-
----
 layout: fact
 ---
 
@@ -130,3 +118,41 @@ layout: fact
 </FocusClicks>
 
 ---
+layout: fact
+---
+
+# かく言う私の好きなこと
+
+---
+
+# 私の好きなこと
+
+<script setup>
+const desc = ["自分の書いた指示が解釈された動いているのが気持ち良い", "所有者のマシンを信頼せずとも、外部から状態を検証して環境を信頼することができる", "中央で管理する存在が無くても、みんなが独立して行動して価値を生みだすことに面白さがあると思う。", "世界がかわいい!✨✨✨✨✨✨"]
+
+</script>
+
+<v-clicks>
+
+<FocusClicks>
+
+- ソフトウェア技術
+- Trusted Computing(セキュリティ)
+- 分散ネットワーク (ビットコインの技術とか)
+- VR
+
+<template #focus="{ Content, index }">
+<span class="text-color-red"><component :is="Content" /> <br/>👈 {{desc[index-1]}}</span>
+</template>
+
+</FocusClicks>
+
+<div>
+<br/>
+
+- test
+- b
+
+</div>
+
+</v-clicks>
