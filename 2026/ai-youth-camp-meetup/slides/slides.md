@@ -1,6 +1,8 @@
 ---
 theme: default
 title: "ai-youth-camp"
+fonts:
+  sans: Noto Sans JP
 drawings:
   persist: false
 ---
