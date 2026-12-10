@@ -156,3 +156,11 @@ const desc = ["自分の書いた指示が解釈された動いているのが�
 </div>
 
 </v-clicks>
+
+---
+
+<img class="object-contain" src="./assets/美しいコード美術館/2.webp"/>
+
+---
+
+<img class="object-contain" src="./assets/美しいコード美術館/4.webp"/>
