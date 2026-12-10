@@ -67,13 +67,17 @@ layout: fact
 
 # コンテストとか
 
-<v-clicks>
+<FocusClicks>
 
 1. 例えばテーマが「地球温暖化」
 2. 地球温暖化に超沿ってるアイデアを発案!
 3. でも、そのアイデアってそのコンテスト終わっても続けたい？
 
-</v-clicks>
+<template #focus="{ Content, index }">
+<span class="text-color-red"><component :is="Content" /> 👈 </span>
+</template>
+
+</FocusClicks>
 
 <br/>
 
@@ -116,7 +120,7 @@ layout: fact
 
 1. 私の大好きなオタクな技術を使いたい!
 2. 技術の組み合わせからアイデアを発想
-3. まずい, テーマに合わないけど、これ好きなんだよな...
+3. テーマに合わないけど、これ好きなんだよな...
 4. 適当な理由付けて、重要性を主張しよ!
 
 <template #focus="{ Content, index }">
