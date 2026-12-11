@@ -17,6 +17,102 @@ class: self-introduction
 ---
 
 ---
+
+# 自己紹介
+
+- TeensAICamp (2年前) の修了生
+- プログラミングがめっちゃ好き
+- 同人誌とか最近書いてる
+- 今は高校2年生!
+
+---
+
+# 経歴の変遷
+
+## 2024年度:
+
+- **ビジコン, アイデアソンの方向に参加したりしてた**
+  - <u>TeensAICamp 修了</u>
+  - Hack the Nagoya 参加
+  - Garage Challenge 5th参加
+  - Startup Dragongate 2025参加
+- **プログラミングがメインのハッカソンに参加してみた**
+  - Open Hack U 2025 Nagoya 最優秀賞・HappyHacking賞受賞
+
+<!--
+TeensAICampに参加してから、コンテストとかにたくさん挑戦するようになった!
+-->
+
+---
+
+## 2025年度:
+
+**プログラミングだったらめっちゃ評価してもらえることに気づいた**
+
+- <u>未踏ジュニア スーパークリエータ認定</u>
+- Coyote AI Competition 準優勝
+- Hack 1 グランプリ 日テレ賞受賞
+- 技育博2025 Vol. 5 2件受賞
+- 動くWebアプリコンテスト 2025 冬 優秀賞受賞
+
+主に、AIを使ったアプリケーションを作ってた
+
+---
+
+## 2026年度:
+
+- <u>SecHack365 採択</u>
+- 西澤育英基金 10期生採択
+- セキュリティ・キャンプ2026ミニ（愛知開催）
+- N高スーパーエンジニア認定取得
+
+最近は、**推し技術駆動開発**をしている。  
+分からないことばかりなので、その都度勉強しながら!!
+
+---
+layout: fact
+---
+
+# プログラミングが大好き💖
+
+---
+layout: fact
+---
+
+# 作ったもの紹介
+
+---
+layout: iframe
+
+# 表示するウェブページのソース
+url: https://pixelart.streamlit.app/?embed=true
+---
+
+---
+layout: iframe-right
+url: https://jr.mitou.org/projects/2025/aikyo
+---
+
+この2つを両方できるのはaikyoだけ! (たぶん!)
+
+- <u>AI同士が仲介者なしで会話できる</u>
+- 3人以上のAIで<br/>会話ができる
+
+---
+
+# あとは同人誌/合同誌を書いたり...
+
+<div style="display: flex; align-items: center; gap: 1rem">
+  <img src="./assets/techbook.png" class="object-contain" style="max-height: 300px"/>
+  <ul>
+    寄稿したタイトル
+    <li>Nixの好きな所</li>
+    <li>GitHubで本を管理する</li>
+    <li>MiSideの字幕をVRChatで!</li>
+  </ul>
+</div>
+
+---
 layout: fact
 ---
 
@@ -100,6 +196,30 @@ layout: fact
 </template>
 
 </FocusClicks>
+
+---
+layout: fact
+---
+
+## 好きなことが出来るならなんでも良いと思う!
+
+---
+layout: fact
+---
+
+ありがとうございました!  
+たくさんお話できると嬉しいです!
+
+<div class="mt-4 flex justify-center gap-32">
+  <div>
+    <img src="./assets/pixelart-qr.svg" alt="Pixelart Converter のQRコード" class="h-52 w-52 bg-white" />
+    <div class="text-sm">ドット絵変換のアプリ</div>
+  </div>
+  <div>
+    <img src="./assets/odango-qr.svg" alt="ホームページのQRコード" class="h-52 w-52 bg-white" />
+    <div class="text-sm">ホームページ</div>
+  </div>
+</div>
 
 ---
 
@@ -210,19 +330,73 @@ layout: statement
 
 - 毎回ビルドするのがダルい!!
 - できるなら、誰かが既にビルドした内容を再利用したい!
-- でも、それをやるには、ソースコードとビルド成果物を暗号で紐付ける必要がある (注釈)
+
+<v-click>
+
+### でも、それは本当に公開されたソースから作られたもの？
+
+</v-click>
+
+---
+
+# ビルドした環境を確かめたい
+
+- 誰かに代わりにビルドしてもらう
+- 受け取る側は、決められたビルド環境が使われたか確かめる
+- さらに、どのソースから、どんな成果物ができたかを結び付ける
+
+<v-click>
+
+### そんな証明があれば、安心して再利用できそう！
+
+</v-click>
 
 ---
 layout: fact
 ---
 
-Intel TDXの環境を使ってビルドを証明可能にすれば良いのか!!
+Intel TDXを使って、ビルド環境を確かめられるようにしよう！
+
+---
+
+# TDXを使ったビルドのイメージ
+
+<div class="mt-16 grid grid-cols-[1fr_auto_1.4fr_auto_1fr] items-center gap-3 text-center">
+  <div class="rounded-xl border border-gray-400 p-4 font-bold">ソース</div>
+  <div class="text-3xl">→</div>
+  <div class="rounded-xl border-2 border-blue-500 p-4">
+    <strong>TDX内の<br/>ビルド環境</strong>
+    <div class="mt-2 text-sm">決められた手順でビルド</div>
+  </div>
+  <div class="text-3xl">→</div>
+  <div class="rounded-xl border border-gray-400 p-4 font-bold">成果物<br/>＋ 証明</div>
+</div>
+
+<p class="mt-12 text-center text-xl">受け取る人が、環境とソース・成果物の対応を検証する</p>
+
+<!--
+証明から、期待したビルド環境が動き、その環境が入力と成果物の対応を報告したことを確かめる。ビルド環境のプログラムが正しく動作することは前提になる。
+-->
+
+---
+layout: fact
+---
+
+どうやって、ビルド環境を確かめる？
 
 ---
 layout: center
 ---
 
 <img src="./assets/intel-tdx-measured-boot.svg" alt="Intel TDXのMeasured Bootと計測値の検証" style="width: 620px; max-height: 490px; max-width: 100%; margin: auto" />
+
+---
+
+# 好きな技術から、やりたいことへ
+
+1. Nixが好き！
+2. ビルド成果物を安心して再利用したい
+3. TDXと組み合わせて、確かめられるようにしてみる！
 
 ---
 
