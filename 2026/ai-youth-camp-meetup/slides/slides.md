@@ -45,11 +45,13 @@ layout: fact
 
 <br/>
 
-<v-click>
+<v-clicks>
 
 ### <span class="text-color-red"> そのアイデアは「あなた」である必要があるのか </span>
 
-</v-click>
+### <span class="text-color-red"> 自分の価値に対して焦点を当ててほしい </span>
+
+</v-clicks>
 
 ---
 layout: fact
@@ -59,9 +61,15 @@ layout: fact
 
 <v-clicks>
 
-自分の好き💫をテーマに無理矢理合わせよう!
+自分の好き💫をテーマに! 審査員ウケは考えない!
 
 </v-clicks>
+
+<!--
+めっちゃ好きでたまらないテーマを発表して、一瞬で落とされたらそれは審査員がセンス無いか、出すコンテストを間違えたかのどちらかだと思います。
+
+そもそも、好きじゃないと続かないと思います。コンテストだったりへの頑張りを一過的ではなく永続的にするには、好きであることが重要です。
+-->
 
 ---
 
@@ -175,18 +183,14 @@ layout: statement
 
 - 時間を越える面白さ
 
-<v-click>
 <span class="text-red">50年前のプログラムでも正しくビルドを行える</span>
-</v-click>
 
 - 環境、場所を越える面白さ
 
-<v-click>
 <span class="text-red">
 例え違う環境でも、違う場所でも、
 全く同じ成果物をビルドできる。<span class="text-gray text-base">(ハッシュが一致するということ)</span>
 </span>
-</v-click>
 
 <!--
 > 時間を越える面白さ
