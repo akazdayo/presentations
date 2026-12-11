@@ -20,16 +20,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.1
+        with:
+          cache: true
+          run-install: |
+            - args: ['--frozen-lockfile']
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install task runner
-        run: bun install --frozen-lockfile
 
       - name: Restore task cache
         id: task-cache
@@ -42,7 +43,7 @@ jobs:
       - name: Build site
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
-        run: bun x vp run build
+        run: vp run build
 
       - name: Save task cache
         uses: actions/cache/save@v6
