@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 535" width="100%" font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-weight="400" fill="currentColor" style="color:rgb(13,13,13)">
+  <defs>
+    <marker id="rtar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#8490a0"/></marker>
+    <marker id="rtpu" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#9c72cb"/></marker>
+  </defs>
+  <rect x="8" y="10" width="664" height="345" rx="10" stroke="#5489ce" fill="#5489ce" fill-opacity=".025"/>
+  <text x="23" y="34" font-size="15" font-weight="bold" fill="#5489ce">Intel TDX — Trust Domain</text>
+  <text x="23" y="56" font-size="11" opacity=".6">Measured Boot</text>
+  <rect x="24" y="73" width="188" height="64" rx="6" stroke="#8490a0" fill="#8490a0" fill-opacity=".07"/>
+  <text x="118" y="98" text-anchor="middle" font-size="16" font-weight="bold">Firmware</text>
+  <text x="118" y="120" text-anchor="middle" font-size="11">MRTD で検証</text>
+  <path d="M212 105 H244" stroke="#8490a0" stroke-width="1.5" marker-end="url(#rtar)"/>
+  <rect x="246" y="73" width="188" height="64" rx="6" stroke="#5489ce" fill="#5489ce" fill-opacity=".09"/>
+  <text x="340" y="98" text-anchor="middle" font-size="16" font-weight="bold">Kernel</text>
+  <text x="340" y="120" text-anchor="middle" font-size="11">Linux Kernel</text>
+  <path d="M434 105 H466" stroke="#8490a0" stroke-width="1.5" marker-end="url(#rtar)"/>
+  <rect x="468" y="73" width="188" height="64" rx="6" stroke="#5489ce" fill="#5489ce" fill-opacity=".09"/>
+  <text x="562" y="98" text-anchor="middle" font-size="16" font-weight="bold">Initramfs</text>
+  <text x="562" y="120" text-anchor="middle" font-size="11">初期実行環境</text>
+  <path d="M340 137 V207" stroke="#9c72cb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#rtpu)"/>
+  <path d="M562 137 V207" stroke="#9c72cb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#rtpu)"/>
+  <text x="340" y="164" font-size="12" text-anchor="middle" fill="#9c72cb">Measure Kernel</text>
+  <text x="562" y="164" font-size="12" text-anchor="middle" fill="#9c72cb">Measure Initramfs</text>
+  <rect x="24" y="185" width="632" height="116" rx="8" fill="#9c72cb" fill-opacity=".05" stroke="#9c72cb" stroke-dasharray="4 3"/>
+  <text x="37" y="203" font-size="11" font-weight="bold" fill="#9c72cb">RTMR — 計測値の累積</text>
+  <rect x="37" y="213" width="162" height="71" rx="5" stroke="#9c72cb" fill="#9c72cb" fill-opacity=".09"/>
+  <text x="118" y="235" text-anchor="middle" font-size="12">Initial state</text>
+  <text x="118" y="264" text-anchor="middle" font-size="21" font-family="monospace" font-weight="bold">00...00</text>
+  <rect x="259" y="213" width="162" height="71" rx="5" stroke="#9c72cb" fill="#9c72cb" fill-opacity=".09"/>
+  <text x="340" y="235" text-anchor="middle" font-size="12">Extend #1</text>
+  <text x="340" y="264" text-anchor="middle" font-size="21" font-family="monospace" font-weight="bold">R₁</text>
+  <rect x="481" y="213" width="162" height="71" rx="5" stroke="#9c72cb" fill="#9c72cb" fill-opacity=".09"/>
+  <text x="562" y="235" text-anchor="middle" font-size="12">Extend #2</text>
+  <text x="562" y="264" text-anchor="middle" font-size="21" font-family="monospace" font-weight="bold">R₂</text>
+  <path d="M199 248 H256" stroke="#9c72cb" stroke-width="2" marker-end="url(#rtpu)"/>
+  <path d="M421 248 H478" stroke="#9c72cb" stroke-width="2" marker-end="url(#rtpu)"/>
+  <text x="340" y="321" text-anchor="middle" font-family="monospace" font-size="15">RTMR ← SHA384(RTMR || measurement)</text>
+  <text x="340" y="340" text-anchor="middle" font-size="11" opacity=".65">新しい計測値を追加するたびに、レジスタの値が変化</text>
+  <path d="M562 355 V372" stroke="#9c72cb" stroke-width="1.5" marker-end="url(#rtpu)"/>
+  <rect x="24" y="374" width="292" height="72" rx="7" fill="#8490a0" fill-opacity=".05" stroke="#8490a0"/>
+  <text x="170" y="396" text-anchor="middle" font-size="13" font-weight="bold">Expected Measurement</text>
+  <text x="170" y="414" text-anchor="middle" font-size="11">承認済み環境の期待値</text>
+  <text x="170" y="435" text-anchor="middle" font-family="monospace" font-size="16">R₂</text>
+  <rect x="364" y="374" width="292" height="72" rx="7" fill="#9c72cb" fill-opacity=".07" stroke="#9c72cb"/>
+  <text x="510" y="396" text-anchor="middle" font-size="13" font-weight="bold">TDX Quote</text>
+  <text x="510" y="414" text-anchor="middle" font-size="11">署名付きの実際の計測値</text>
+  <text x="510" y="435" text-anchor="middle" font-family="monospace" font-size="16">R₂</text>
+  <path d="M170 446 V462 H340 V480 M510 446 V462 H340" stroke="#8490a0" stroke-width="1.5" fill="none"/>
+  <rect x="158" y="480" width="364" height="45" rx="7" fill="#26966c" fill-opacity=".09" stroke="#26966c"/>
+  <text x="340" y="499" text-anchor="middle" font-weight="bold" font-size="14" fill="#26966c">Match — 計測値が一致</text>
+  <text x="340" y="515" text-anchor="middle" font-size="10">Quoteの署名・TCBも併せて検証</text>
+</svg>

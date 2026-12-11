@@ -59,7 +59,8 @@ layout: fact
 
 1. 例えばテーマが「地球温暖化」
 2. 地球温暖化に超沿ってるアイデアを発案!
-3. でも、そのアイデアってそのコンテスト終わっても続けたい？
+
+<!--3. でも、そのアイデアってそのコンテスト終わっても続けたい？-->
 
 <template #focus="{ Content, index }">
 <span class="text-color-red"><component :is="Content" /> 👈 </span>
@@ -231,18 +232,28 @@ layout: statement
 -->
 
 ---
-layout: statement
+
+# Nixの課題
+
+- 毎回ビルドするのがダルい!!
+- できるなら、誰かが既にビルドした内容を再利用したい!
+- でも、それをやるには、ソースコードとビルド成果物を暗号で紐付ける必要がある (注釈)
+
 ---
 
-## そんな面白さを作れるツールがあるとしたら
-
-## 世界はもっと良くなる
+# それを解決していく!
 
 ---
-layout: statement
+layout: fact
 ---
 
-# つまり、私は世界で一番Nixの再現性が好き!
+Intel TDXの環境を使ってビルドを証明可能にすれば良いのか!!
+
+---
+layout: center
+---
+
+<img src="./assets/intel-tdx-measured-boot.svg" alt="Intel TDXのMeasured Bootと計測値の検証" style="width: 620px; max-height: 490px; max-width: 100%; margin: auto" />
 
 ---
 
