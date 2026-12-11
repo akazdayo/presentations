@@ -176,7 +176,7 @@ const desc = ["自分の書いた指示が解釈された動いているのが�
 
 ---
 
-# ai-youth-camp
+# ai-youth-camp rewrite
 
 2024年度TeensAICamp修了生 野田蒼馬
 
@@ -186,6 +186,9 @@ class: self-introduction
 ---
 
 ## Teens AI Campで学んだこと
+
+- チーム開発？
+-
 
 ---
 
@@ -209,3 +212,97 @@ class: self-introduction
 </div>
 
 ---
+
+## 本
+
+- 好きな技術についてただ語るだけの合同誌!
+-
+
+---
+
+## MiSideの字幕、めっちゃ良くないですか？
+
+<img src="./assets/miside.png" alt="MiSideの字幕演出" class="mx-auto mt-4 h-85 max-w-full object-contain" />
+
+<p class="text-center font-bold">これ、VRChatでも使いたい！</p>
+
+<!--
+動画に差し変える。YouTubeのうめこみしましゅ
+-->
+
+---
+
+<img src="./assets/miside-diagram.png" alt="MiSideの字幕の仕組み" class="absolute inset-0 h-full w-full object-contain" />
+
+---
+
+## そもそも文字が送れない！
+
+<div class="mt-20 grid grid-cols-[1fr_8rem_1fr] items-center text-center">
+  <div class="rounded-xl border border-gray-400 p-6">
+    <strong>自作アプリ</strong>
+    <div class="text-2xl">「こんにちは」</div>
+  </div>
+  <div class="relative grid place-items-center">
+    <div class="absolute inset-x-0 border-t-2 border-dashed border-red-500"></div>
+    <span class="z-1 grid h-12 w-12 place-items-center rounded-full bg-red-600 text-white">×</span>
+  </div>
+  <div class="rounded-xl border border-gray-400 p-6">
+    <strong>VRChat</strong>
+    <div class="text-2xl">文字列を渡せない</div>
+  </div>
+</div>
+
+<p class="mt-16 text-center font-bold">文字を1文字ずつ数字に変えて送ることに。</p>
+
+---
+
+## 「いいね」が送れない。
+
+<div class="mt-10 grid grid-cols-3 gap-3 text-center">
+  <div class="rounded-xl border border-gray-400 p-4">
+    <strong>い</strong>
+    <div class="text-xl">↓</div>
+    <div class="font-mono">12356</div>
+    <div class="mt-1 text-xl text-green-700">表示！</div>
+  </div>
+  <div class="rounded-xl border border-red-400 p-4">
+    <strong>い</strong>
+    <div class="text-xl">↓</div>
+    <div class="font-mono">12356</div>
+    <div class="mt-1 text-xl text-red-700">値が変わってないから<br/>気づけない...!</div>
+  </div>
+  <div class="rounded-xl border border-gray-400 p-4">
+    <strong>ね</strong>
+    <div class="text-xl">↓</div>
+    <div class="font-mono">12397</div>
+    <div class="mt-1 text-xl text-green-700">表示！</div>
+  </div>
+</div>
+
+<div class="mt-7 text-center">
+  <div class="text-xl">表示結果</div>
+  <strong>「いね」</strong>
+</div>
+
+<!--
+ここではUnicodeのコードポイントをそのまま数値として送ります。同じ文字を連続で送ると値が変わらないので、新しい入力として検知できません。そこで1文字送るたびに更新番号を変えることにしました。
+-->
+
+---
+
+## 文字と更新番号を、たった3バイトに詰め込む。
+
+<div class="mt-12 grid grid-cols-3 gap-3 text-center">
+  <div v-for="byte in 3" :key="byte">
+    <div class="mb-2 text-xl">1 byte</div>
+    <div class="grid grid-cols-8 gap-1" aria-hidden="true">
+      <div v-for="bit in 8" :key="bit" class="h-14 rounded" :class="byte === 3 && bit > 5 ? 'bg-amber-500' : 'bg-blue-600'"></div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 grid grid-cols-[21fr_3fr] gap-2 text-center font-bold">
+  <div class="border-t-2 border-blue-600 pt-2 text-2xl text-blue-700">文字の情報 · 21 bit</div>
+  <div class="border-t-2 border-amber-500 pt-2 text-lg text-amber-800">3 bit<br />更新番号</div>
+</div>
