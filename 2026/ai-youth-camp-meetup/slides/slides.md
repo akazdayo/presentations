@@ -27,17 +27,48 @@ class: self-introduction
 
 ---
 
+# 経歴のリスト
+
+<div class="grid grid-cols-2 gap-6 text-lg">
+<div>
+
+### 2024年度
+
+- TeensAICamp 修了
+- Hack the Nagoya 参加
+- Garage Challenge 5th参加
+- Startup Dragongate 2025参加
+- Open Hack U 2025 Nagoya 最優秀賞・HappyHacking賞受賞
+
+</div>
+<div>
+
+### 2025年度
+
+- 未踏ジュニア スーパークリエータ認定
+- Coyote AI Competition 準優勝
+- Hack 1 グランプリ 日テレ賞受賞
+- 技育博2025 Vol. 5 2件受賞
+- 動くWebアプリコンテスト 2025 冬 優秀賞受賞
+
+### 2026年度
+
+- SecHack365 採択
+- 西澤育英基金 10期生採択
+- セキュリティ・キャンプ2026ミニ（愛知開催）
+- N高スーパーエンジニア認定取得
+
+</div>
+</div>
+
+---
+
 # 経歴の変遷
 
 ## 2024年度:
 
-- **ビジコン, アイデアソンの方向に参加したりしてた**
-  - <u>TeensAICamp 修了</u>
-  - Hack the Nagoya 参加
-  - Garage Challenge 5th参加
-  - Startup Dragongate 2025参加
-- **プログラミングがメインのハッカソンに参加してみた**
-  - Open Hack U 2025 Nagoya 最優秀賞・HappyHacking賞受賞
+- ビジコン, アイデアソンの方向に参加したりしてた
+- 全然評価して貰えなかった... 全部参加賞だけ!w
 
 <!--
 TeensAICampに参加してから、コンテストとかにたくさん挑戦するようになった!
@@ -47,24 +78,26 @@ TeensAICampに参加してから、コンテストとかにたくさん挑戦す
 
 ## 2025年度:
 
+未踏ジュニア スーパークリエータ認定貰えた
+
 **プログラミングだったらめっちゃ評価してもらえることに気づいた**
 
-- <u>未踏ジュニア スーパークリエータ認定</u>
-- Coyote AI Competition 準優勝
-- Hack 1 グランプリ 日テレ賞受賞
-- 技育博2025 Vol. 5 2件受賞
-- 動くWebアプリコンテスト 2025 冬 優秀賞受賞
+---
+layout: iframe-right
+url: https://jr.mitou.org/projects/2025/aikyo
+---
 
-主に、AIを使ったアプリケーションを作ってた
+この2つを両方できるのはaikyoだけ! (たぶん!)
+
+- <u>AI同士が仲介者なしで会話できる</u>
+- 3人以上のAIで<br/>会話ができる
 
 ---
 
 ## 2026年度:
 
-- <u>SecHack365 採択</u>
-- 西澤育英基金 10期生採択
-- セキュリティ・キャンプ2026ミニ（愛知開催）
-- N高スーパーエンジニア認定取得
+<u>SecHack365 採択</u>  
+セキュリティ・キャンプ2026ミニ（愛知開催）
 
 最近は、**推し技術駆動開発**をしている。  
 分からないことばかりなので、その都度勉強しながら!!
@@ -87,16 +120,6 @@ layout: iframe
 # 表示するウェブページのソース
 url: https://pixelart.streamlit.app/?embed=true
 ---
-
----
-layout: iframe-right
-url: https://jr.mitou.org/projects/2025/aikyo
----
-
-この2つを両方できるのはaikyoだけ! (たぶん!)
-
-- <u>AI同士が仲介者なしで会話できる</u>
-- 3人以上のAIで<br/>会話ができる
 
 ---
 
