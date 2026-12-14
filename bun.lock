@@ -113,6 +113,14 @@
         "vue": "catalog:",
       },
     },
+    "2026/sechack-final/slides": {
+      "name": "sechack-final",
+      "dependencies": {
+        "@slidev/cli": "catalog:",
+        "@slidev/theme-default": "catalog:",
+        "vue": "catalog:",
+      },
+    },
   },
   "catalog": {
     "@iconify-json/logos": "^1.2.11",
@@ -2114,6 +2122,8 @@
     "sechack-1st-event": ["sechack-1st-event@workspace:2026/sechack-1st-event"],
 
     "sechack-4th": ["sechack-4th@workspace:2026/sechack-4th/slides"],
+
+    "sechack-final": ["sechack-final@workspace:2026/sechack-final/slides"],
 
     "section-matter": ["section-matter@1.0.0", "https://npm.flatt.tech/section-matter/-/section-matter-1.0.0.tgz", { "dependencies": { "extend-shallow": "^2.0.1", "kind-of": "^6.0.0" } }, "sha512-vfD3pmTzGpufjScBh50YHKzEu2lxBWhVEHsNGoEXmCmn2hKGfeNLYMzCJpe8cD7gqX7TJluOVpBkAequ6dgMmA=="],
 
